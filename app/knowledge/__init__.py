@@ -1,0 +1,2 @@
+"""Domain knowledge assets."""
+
