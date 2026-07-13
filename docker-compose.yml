@@ -7,13 +7,21 @@ services:
     container_name: swim-video-engine
     restart: unless-stopped
     ports:
-      - "8000:8000"
-    env_file:
-      - .env
+      - "${HOST_PORT:-8000}:8000"
     environment:
       APP_NAME: swim-video-engine
       ENVIRONMENT: production
       TMP_ROOT: /tmp/swim-video-engine
+      OPENAI_API_KEY: "${OPENAI_API_KEY:?Set OPENAI_API_KEY in Portainer stack environment}"
+      OPENAI_DEFAULT_MODEL: "${OPENAI_DEFAULT_MODEL:-gpt-5.6}"
+      DEFAULT_TEMPERATURE: "${DEFAULT_TEMPERATURE:-0.2}"
+      MAX_UPLOAD_SIZE_MB: "${MAX_UPLOAD_SIZE_MB:-200}"
+      MAX_DURATION_SECONDS: "${MAX_DURATION_SECONDS:-180}"
+      DEFAULT_FRAME_COUNT: "${DEFAULT_FRAME_COUNT:-8}"
+      MAX_FRAME_COUNT: "${MAX_FRAME_COUNT:-24}"
+      OPENAI_TIMEOUT_SECONDS: "${OPENAI_TIMEOUT_SECONDS:-90}"
+      OPENAI_MAX_OUTPUT_TOKENS: "${OPENAI_MAX_OUTPUT_TOKENS:-3000}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=512m
@@ -35,4 +43,3 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
-

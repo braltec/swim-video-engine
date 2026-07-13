@@ -116,6 +116,31 @@ O Compose foi preparado para Portainer com:
 - limite de memoria e CPU
 - healthcheck
 
+## Portainer
+
+Use uma Stack a partir do repositorio Git:
+
+- Repository URL: `git@github.com:braltec/swim-video-engine.git`
+- Compose path: `docker-compose.yml`
+- Branch: `main`
+
+Configure as variaveis da Stack no Portainer:
+
+- `OPENAI_API_KEY`: obrigatoria
+- `HOST_PORT`: opcional, padrao `8000`
+- `OPENAI_DEFAULT_MODEL`: opcional, padrao `gpt-5.6`
+- `DEFAULT_TEMPERATURE`: opcional, padrao `0.2`
+- `MAX_UPLOAD_SIZE_MB`: opcional, padrao `200`
+- `MAX_DURATION_SECONDS`: opcional, padrao `180`
+- `DEFAULT_FRAME_COUNT`: opcional, padrao `8`
+- `MAX_FRAME_COUNT`: opcional, padrao `24`
+- `OPENAI_TIMEOUT_SECONDS`: opcional, padrao `90`
+- `OPENAI_MAX_OUTPUT_TOKENS`: opcional, padrao `3000`
+- `LOG_LEVEL`: opcional, padrao `INFO`
+
+Se o repositorio for privado, configure no Portainer uma credencial Git/SSH
+com permissao de leitura para esse repositorio.
+
 ## Healthchecks
 
 - `GET /health`: processo da API esta vivo
@@ -146,4 +171,3 @@ pytest
 ```
 
 Os testes atuais cobrem o seletor de frames e o contrato Pydantic da resposta.
-
